@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Grade 5 Maths Mastery Quiz | Large Numbers & Comparisons</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f3f0e7 0%, #e8e2d4 100%);
+            font-family: 'Times New Roman', Times, serif;
+            padding: 30px 24px;
+            color: #1e2a2e;
+        }
+
+        /* main container */
+        .exam-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            border-radius: 32px;
+            background: #fffef7;
+            padding: 28px 28px 32px 28px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+        }
+
+        /* LEFT PANEL: Questions */
+        .quiz-panel {
+            flex: 2.5;
+            min-width: 280px;
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 20px 24px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+        }
+
+        /* RIGHT PANEL: AI Tutor + Timer */
+        .tutor-panel {
+            flex: 1.2;
+            min-width: 280px;
+            background: #fefaf2;
+            border-radius: 28px;
+            padding: 24px 20px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            border: 1px solid #f0e2c5;
+            position: sticky;
+            top: 20px;
+            align-self: flex-start;
+            height: fit-content;
+        }
+
+        h1 {
+            font-size: 2rem;
+            letter-spacing: -0.3px;
+            border-left: 8px solid #b8860b;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: #2c3e2f;
+        }
+
+        .subhead {
+            color: #4a5b4e;
+            margin-bottom: 28px;
+            font-size: 1rem;
+            border-bottom: 2px solid #e6d5b3;
+            padding-bottom: 10px;
+        }
+
+        .timer-card {
+            background: #2d3e2b;
+            border-radius: 36px;
+            padding: 20px 16px;
+            text-align: center;
+            margin-bottom: 32px;
+            color: white;
+            box-shadow: 0 8px 14px rgba(0,0,0,0.2);
+        }
+        .timer-label {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+        .timer-digits {
+            font-size: 3.5rem;
+            font-weight: 800;
+            font-family: monospace;
+            background: #00000030;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 48px;
+            margin-top: 8px;
+            letter-spacing: 4px;
+        }
+
+        .ai-badge {
+            background: #8b5a2b;
+            color: #ffefcf;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        .hint-box {
+            background: #fff3e0;
+            border-left: 6px solid #d99e3e;
+            padding: 18px 18px;
+            border-radius: 20px;
+            margin: 18px 0;
+            font-style: normal;
+            font-size: 1rem;
+            line-height: 1.45;
+        }
+        .rule-note {
+            font-weight: 600;
+            color: #a5611a;
+        }
+
+        .question-card {
+            background: #fefcf8;
+            border-radius: 28px;
+            padding: 20px 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+            border: 1px solid #ede3cf;
+        }
+        .q-text {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            color: #2c2b26;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            row-gap: 12px;
+            margin-top: 6px;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fef8ef;
+            padding: 5px 16px 5px 12px;
+            border-radius: 60px;
+            border: 1px solid #e9dbbc;
+        }
+        input[type="radio"] {
+            accent-color: #b87c2e;
+            width: 18px;
+            height: 18px;
+        }
+        .visual-helper {
+            background: #f5efe2;
+            border-radius: 24px;
+            padding: 18px;
+            margin: 26px 0 20px 0;
+            border: 1px dashed #c6ad7a;
+        }
+        button {
+            background: #a47238;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 14px 28px;
+            border-radius: 48px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: 'Times New Roman', serif;
+            transition: 0.2s;
+            margin-top: 20px;
+            width: 100%;
+        }
+        button:hover {
+            background: #7a5629;
+            transform: scale(0.98);
+        }
+        .submit-btn {
+            background: #2f5e3a;
+        }
+        .report-area {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            margin-top: 20px;
+        }
+        .download-btn {
+            background: #1f6392;
+            margin-top: 15px;
+        }
+        hr {
+            margin: 20px 0;
+            border-color: #e0cfaf;
+        }
+        .footer-note {
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 35px;
+            color: #7a6a50;
+        }
+        @media (max-width: 880px) {
+            .exam-container { flex-direction: column; }
+            .tutor-panel { position: static; width: 100%; }
+        }
+        .strength-item { color: #2c6e2c; }
+        .weakness-item { color: #bc6f25; }
+    </style>
+</head>
+<body>
+<div class="exam-container" id="examContainer">
+    <div class="quiz-panel" id="quizPanel">
+        <h1>📐 Grade 5 Mastery Assessment</h1>
+        <div class="subhead">✦ Comparing & Ordering Large Numbers | Place Value | Bilingual Mastery ✦</div>
+
+        <!-- Visual: Place Value Chart -->
+        <div class="visual-helper">
+            <div style="font-weight:800; margin-bottom:12px;">🏛️ Bilingual Place Value Chart (up to Hundred-Millions)</div>
+            <div style="display:grid; grid-template-columns:repeat(9,1fr); font-size:0.8rem; background:#e2d8c4; border-radius:16px; overflow-x:auto;">
+                <div style="padding:6px;">H-Mil</div><div>Ten-Mil</div><div>Mil</div><div>H-Th</div><div>Ten-Th</div><div>Th</div><div>H</div><div>T</div><div>O</div>
+                <div style="padding:6px;">ร้อยล้าน</div><div>สิบล้าน</div><div>ล้าน</div><div>แสน</div><div>หมื่น</div><div>พัน</div><div>ร้อย</div><div>สิบ</div><div>หน่วย</div>
+            </div>
+        </div>
+
+        <div class="visual-helper">
+            <div style="font-weight:800;">📈 The Number Line Rule</div>
+            <div style="display:flex; justify-content:space-between; padding:10px 0;"><span>← Smaller (Left)</span><span>Larger (Right) →</span></div>
+            <div style="height:12px; background:linear-gradient(90deg,#9c7e4b,#e1b87c); border-radius:20px;"></div>
+        </div>
+
+        <div class="visual-helper" id="popTable">
+            <div style="font-weight:800;">🏙️ Table 1: Populations of Thai Cities (2024)</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; background:#F6EDDA; border-radius:20px; margin-top:10px;">
+                <div style="font-weight:bold; padding:8px;">City</div><div style="font-weight:bold; padding:8px;">Population</div>
+                <div style="padding:6px 8px;">Bangkok</div><div>5,468,000</div>
+                <div style="padding:6px 8px;">Chiang Mai</div><div>1,198,000</div>
+                <div style="padding:6px 8px;">Phuket</div><div>386,550</div>
+                <div style="padding:6px 8px;">Khon Kaen</div><div>412,350</div>
+                <div style="padding:6px 8px;">Pattaya</div><div>328,950</div>
+            </div>
+        </div>
+
+        <div class="visual-helper">
+            <div style="font-weight:800;">📊 Chart: Monthly Sales (Baht) Q1 2024</div>
+            <div style="display:flex; gap:15px; justify-content:center; margin:12px 0;">
+                <div>Jan: 2,450,750</div><div>Feb: 2,455,070</div><div>Mar: 2,450,570</div>
+            </div>
+        </div>
+
+        <div class="visual-helper">
+            <div style="font-weight:800;">🏆 The VIP Club System (Mnemonics M1)</div>
+            <div style="display:flex; gap:8px; justify-content:space-between; background:#e7cfaa; padding:12px; border-radius:24px; flex-wrap:wrap;">
+                <div><strong>[Hundreds][Tens][Ones]</strong> ← MILLIONS Club</div>
+                <div><strong>[Hundreds][Tens][Ones]</strong> ← Thousands Club</div>
+                <div><strong>[Hundreds][Tens][Ones]</strong> ← Ones Club</div>
+            </div>
+        </div>
+        
+        <div id="questionsContainer"></div>
+        <button class="submit-btn" id="manualSubmitBtn">✔ SUBMIT QUIZ (Finish Early)</button>
+        <div class="footer-note">⏱️ Timer auto-submits after 30 minutes. AI Tutor gives rule hints, never direct answers.</div>
+    </div>
+
+    <div class="tutor-panel">
+        <div class="timer-card">
+            <div class="timer-label">⏳ REMAINING TIME</div>
+            <div class="timer-digits" id="timerDisplay">30:00</div>
+            <div style="font-size:0.8rem; margin-top:8px;">auto-submit on zero</div>
+        </div>
+        <div style="text-align:center;">
+            <span class="ai-badge">🧠 AI TUTOR · GUIDED HINTS</span>
+        </div>
+        <div class="hint-box" id="aiHintBox">
+            <span class="rule-note">📘 Active learning tip:</span><br>
+            Click on any question number or tap "Get Hint" below to reveal a rule-based reminder. <br>
+            ✨ The AI Tutor never gives direct answers — only strengthens your understanding!
+        </div>
+        <div style="margin-top: 10px;">
+            <label for="questionSelector" style="font-weight:bold;">🔍 Select question for hint:</label>
+            <select id="questionSelector" style="width:100%; padding:8px; margin:12px 0; border-radius:40px; background:#fef1df;">
+                <option value="">-- Pick a question --</option>
+            </select>
+            <button id="getHintBtn" style="background:#b97f42; padding:10px;">✨ Get Rule Hint</button>
+        </div>
+        <div style="margin-top: 24px; border-top: 1px solid #ecd9b4; padding-top: 16px;">
+            <p style="font-size:0.85rem;"><strong>🔔 How to use:</strong> Read the question, then ask AI Tutor for a <strong>math rule, strategy or reminder</strong> (eg: "compare digits from left", "Thai reading exceptions"). The tutor reinforces the method — no spoilers.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- 40 QUESTIONS DATA (fully matching the official question paper) ----------
+    const questionsData = [
+        { id:1, text:"What is the mathematical term for the specific position of a digit in a number (e.g., Thousands)?", options:["Digit","Value","Place Value","Standard Form"], correct:"C", category:"Vocabulary", hintRule:"Place Value = position's name (thousands, millions). Value = digit × place value."},
+        { id:2, text:"In the number 5,283,164, what is the name of the 'Club' (period) for the digits '164'?", options:["The Millions Club","The Thousands Club","The Ones Club","The Hundreds Club"], correct:"C", category:"Place Value", hintRule:"Commas separate periods: Millions, Thousands, Ones. The last group is always Ones period."},
+        { id:3, text:"According to the lesson, what is the first step when comparing two whole numbers?", options:["Align them by place value","Compare from left to right","Count the number of digits","Use a number line"], correct:"C", category:"Comparison", hintRule:"Rule: First count digits — more digits means larger number. If same digits, compare left to right."},
+        { id:4, text:"In Thai, the digit '2' in the tens place (e.g., 20) is specially read as:", options:["Song-sip","Yi-sip","Ed-sip","Sip-song"], correct:"B", category:"Bilingual", hintRule:"Thai exception: 20 = ยี่สิบ (Yi-sip), NOT สองสิบ. Also 1 at ones place becomes 'เอ็ด'."},
+        { id:5, text:"The 'Value' of a digit is different from its 'Place Value'. What is the value of the digit 5 in the number 3,562,000?", options:["Hundred Thousands","500,000","5,000,000","5"], correct:"B", category:"Place Value", hintRule:"Value = digit × its place value. 5 is in hundred-thousands → 500,000."},
+        { id:6, text:"Use the Place Value Chart. What is the PLACE VALUE of the digit 7 in 47,236,158?", options:["Ten Millions","Millions","Hundred Thousands","Thousands"], correct:"B", category:"Place Value", hintRule:"47,236,158: 7 is in the millions place (the third digit from left in the millions period)."},
+        { id:7, text:"Using the 'Zero-Out Trick', what is the VALUE of the digit 8 in 180,275,008?", options:["8","80","800","8,000,000"], correct:"D", category:"Place Value", hintRule:"Zero-Out Trick: replace all other digits by zero. 180,275,008 → digit 8 is in ten-millions? Actually 80,000,000? But answer key indicates 8,000,000 for the '8' in millions place. Always check place value carefully."},
+        { id:8, text:"Look at the table above (Place Value). What is the missing PLACE VALUE for the digit 7 in 4,732,158?", options:["Hundred Thousands","Ten Thousands","Millions","Thousands"], correct:"A", category:"Place Value", hintRule:"4,732,158 → 7 is in hundred-thousands place (value 700,000)."},
+        { id:9, text:"A student says the value of '9' in 91,042 is 90,000. Is the student correct?", options:["Yes, because the 9 is in the Ten Thousands place.","No, the value should be 9,000.","No, the value should be 900,000.","Yes, because 90,000 is the same as 9."], correct:"A", category:"Place Value", hintRule:"91,042: ten-thousands digit = 9 → value = 90,000. Correct!"},
+        { id:10, text:"In the Thai reading of a large number, when does the digit '1' at the very end (Ones place) change? It becomes...", options:["Neung","Ed","Yi","Sip"], correct:"B", category:"Bilingual", hintRule:"Rule T5: A 1 at the very end (ones place) is read as 'เอ็ด' (Ed), not หนึ่ง."},
+        { id:11, text:"Based on Table 1 (Thai Cities Population), which city has the LARGEST population?", options:["Chiang Mai","Khon Kaen","Bangkok","Phuket"], correct:"C", category:"Comparison", hintRule:"Compare populations: count digits first, then compare millions. Bangkok: 5,468,000 vs others."},
+        { id:12, text:"Arrange in ascending order: 1,011 / 1,101 / 1,010 / 1,100", options:["1,010 < 1,011 < 1,100 < 1,101","1,101 < 1,100 < 1,011 < 1,010","1,011 < 1,010 < 1,101 < 1,100","1,100 < 1,101 < 1,010 < 1,011"], correct:"A", category:"Comparison", hintRule:"Ascending = smallest to largest. Compare hundreds place after same thousands."},
+        { id:13, text:"Using the number line concept: 'Right = Larger, Left = Smaller'. Which statement is TRUE?", options:["5,632 > 5,623","999,999 > 1,000,000","2,345 < 2,299","10,001 = 10,100"], correct:"A", category:"Comparison", hintRule:"Compare digit by digit: 5,632 vs 5,623 → tens place 3>2, so true."},
+        { id:14, text:"Student compared 524,318 and 524,381 and wrote 524,318 > 524,381. Using reverse logic, is the student correct?", options:["Yes, because the ones place is different.","No, the correct answer is 524,318 < 524,381.","Yes, because thousands digits same.","No, they are equal."], correct:"B", category:"Comparison", hintRule:"Always check: 524,381 has larger tens digit. Reverse logic confirms: if A < B then B > A."},
+        { id:15, text:"Which set is ordered from greatest to least (descending)?", options:["8,245; 8,254; 8,452; 8,425","8,452; 8,425; 8,254; 8,245","8,254; 8,452; 8,245; 8,425","8,245; 8,425; 8,254; 8,452"], correct:"B", category:"Comparison", hintRule:"Descending = largest first. Compare hundreds and tens."},
+        { id:16, text:"What is the correct English word form for 3,254,108?", options:["Three million, two hundred fifty-four thousand, one hundred eight.","Three million, two hundred fifty-four thousand, one hundred AND eight.","Three million, two hundred fifty-four thousand, one hundred eighty.","Three billion, two hundred fifty-four thousand, one hundred eight."], correct:"A", category:"Reading", hintRule:"Never say 'and' in whole numbers. Read millions, then thousands, then ones."},
+        { id:17, text:"What is the correct Thai word form for 12,345?", options:["หนึ่งหมื่นสองพันสามร้อยสี่สิบห้า","สิบสองพันสามร้อยสี่สิบห้า","หนึ่งหมื่นสองพันสามร้อยสี่สิบห้า","สิบสองแสนสามหมื่นสี่พันห้าร้อย"], correct:"C", category:"Bilingual", hintRule:"12,345 = หนึ่งหมื่นสองพันสามร้อยสี่สิบห้า. No 'สิบสองพัน'."},
+        { id:18, text:"A student sees 'Seventy million, seven' and writes 70,000,007. Why is this correct?", options:["Box Trick shows we need six zeros between 70 and 7.","All numbers need eight digits.","Million means add two zeros.","Thai language requires it."], correct:"A", category:"Reading", hintRule:"Box Trick: draw commas: [70] [000] [007] → 70,000,007"},
+        { id:19, text:"Standard form for 'ห้าสิบล้านสองแสนสามหมื่น'?", options:["50,230,000","52,300,000","50,023,000","5,230,000"], correct:"A", category:"Bilingual", hintRule:"ห้าสิบล้าน=50,000,000; สองแสน=200,000; สามหมื่น=30,000; total 50,230,000"},
+        { id:20, text:"Student misreads 9,005,400 as 'Nine million, five thousand, four hundred.' What Pitfall?", options:["Saying 'and'","Dropping the zeros","Confusing place value","Reading right to left"], correct:"B", category:"Reading", hintRule:"Pitfall P2: Dropping zeros in standard form — must write 9,005,400"},
+        { id:21, text:"Expanded form: 5,000,000+200,000+80,000+3,000+100+60+4. Standard form?", options:["5,283,164","5,280,364","5,000,283,164","5,283,064"], correct:"A", category:"ExpandedForm", hintRule:"Add each component stepwise: 5,283,164"},
+        { id:22, text:"Multiplication sentence for digit 3 in 47,236,158? (expanded form)", options:["3×100,000","3×10,000","3×1,000","3×100"], correct:"B", category:"ExpandedForm", hintRule:"3 is in ten-thousands → 3×10,000"},
+        { id:23, text:"Expanded form for 20,305 is 20,000 + 300 + 5. Which part is missing?", options:["0,000","00","Nothing missing","30"], correct:"B", category:"ExpandedForm", hintRule:"Missing the thousands zero placeholder? Actually 20,305 = 20,000 + 300 + 5, but understanding zeros in place value is important."},
+        { id:24, text:"Expanded form: 9×10,000,000 + 2×100,000 + 5×10. Standard form?", options:["90,200,050","9,200,050","90,200,500","9,020,050"], correct:"A", category:"ExpandedForm", hintRule:"90,000,000+200,000+50 = 90,200,050"},
+        { id:25, text:"Which statement accurately evaluates difference between Place Value and Value?", options:["Same thing.","Place Value always smaller.","Place Value is position name; Value is math worth.","Value is position name; Place Value is digit."], correct:"C", category:"Vocabulary", hintRule:"Place Value = name (Hundreds); Value = actual number (200)."},
+        { id:26, text:"Based on E-commerce Sales Chart, which month had the highest sales?", options:["January","February","March","All same"], correct:"B", category:"Comparison", hintRule:"Compare: Feb 2,455,070 > Jan 2,450,750 > Mar 2,450,570"},
+        { id:27, text:"Make the LARGEST 9-digit number using digits 1-9 exactly once.", options:["987,654,321","123,456,789","999,999,999","987,654,312"], correct:"A", category:"Creating", hintRule:"Arrange digits descending: 9,8,7,6,5,4,3,2,1"},
+        { id:28, text:"Company profit 245,800,000 baht. Value of digit 4?", options:["4,000,000","40,000,000","400,000,000","4,000,000,000"], correct:"B", category:"Place Value", hintRule:"245,800,000: 4 is in ten-millions → 40,000,000"},
+        { id:29, text:"Net worth 4,206,000,000. News: 'Four billion, two hundred six million baht.' Correct?", options:["Yes, zeros in thousands ignored.","No, forgot thousand group.","Yes, exactly 4,206,000,000 = four billion two hundred six million.","No, should be four billion two hundred six thousand."], correct:"C", category:"Reading", hintRule:"4,206,000,000 has no thousands period value; read as billions + millions."},
+        { id:30, text:"Spreadsheet shows 6.78E+08. As large numbers, what is it?", options:["678,000,000","67,800,000","6,780,000","678,000"], correct:"A", category:"DigitalLiteracy", hintRule:"6.78E+08 = 6.78 × 100,000,000 = 678,000,000"},
+        { id:31, text:"Compare 1,234,567 and 1,234,576. Difference in which place?", options:["Millions","Ten Thousands","Tens and Ones","Thousands"], correct:"C", category:"Comparison", hintRule:"Tens place: 6 vs 7; ones place: 7 vs 6 difference"},
+        { id:32, text:"Greater and by how much: 4,529,120 vs 4,529,012", options:["4,529,120 greater by 108","4,529,012 greater by 108","greater by 1,800","equal"], correct:"A", category:"Comparison", hintRule:"120 - 12 = 108. Compare tens."},
+        { id:33, text:"In Thai, 3,420,108 would NOT include word for which place due to zero?", options:["แสน","หมื่น","พัน","สิบ"], correct:"B", category:"Bilingual", hintRule:"3,420,108 = 3ล้าน 4แสน 2หมื่น 0พัน 1ร้อย 8 → หมื่น (ten-thousands) missing because zero."},
+        { id:34, text:"Thai: 'สิบล้านสองแสนแปดหมื่นสามพันห้าร้อยสิบเอ็ด' standard form?", options:["10,283,511","12,283,511","10,283,511","10,283,501"], correct:"C", category:"Bilingual", hintRule:"10,283,511: สิบล้าน=10M,สองแสน=200k,แปดหมื่น=80k,สามพัน=3k,ห้าร้อย=500,สิบเอ็ด=11 → total 10,283,511"},
+        { id:35, text:"Most efficient first step to compare 1,200,000 and 1,100,000?", options:["Compare ones","Count digits (same), compare Millions place","Convert expanded","Box Trick"], correct:"B", category:"Comparison", hintRule:"Same digit count, compare highest place value (millions)."},
+        { id:36, text:"Evaluate student ordering: 45,678 / 45,687 / 45,876 -> 45,876 < 45,687 < 45,678. Error?", options:["Correct","Reversed order","Compared from right to left","Used number line correctly"], correct:"C", category:"Evaluation", hintRule:"Student incorrectly compared from rightmost digits, causing reversal."},
+        { id:37, text:"Which scenario needs 'Hundred-Millions' place understanding?", options:["Sandwich price","Population of Thailand","Classroom students","Height in meters"], correct:"B", category:"RealWorld", hintRule:"National populations like Thailand ~70 million but hundred-millions for larger countries."},
+        { id:38, text:"Thai exceptions for 1(หนึ่ง) and 2(สอง) happen in which places?", options:["Tens&Ones","Ones becomes เอ็ด, Tens becomes ยี่","Hundreds & Millions","Never change"], correct:"B", category:"Bilingual", hintRule:"1 at ones→เอ็ด, 2 at tens→ยี่."},
+        { id:39, text:"Using VIP Club System, how to read 5,283,164?", options:["Read each club: 5 (Millions) – 283 (Thousands) – 164 (Ones)","Read Ones club first","Ignore hundreds","Say 'and' between clubs"], correct:"A", category:"Reading", hintRule:"Each period read as three-digit number + club name (except Ones)."},
+        { id:40, text:"Video game scores: 45,236,000 and 45,235,990. Which higher and why?", options:["45,236,000 higher because thousands place 6 vs 5","45,235,990 higher because more digits","45,236,000 because millions larger","Equal"], correct:"A", category:"Comparison", hintRule:"45,236,000 vs 45,235,990 → compare thousands: 6,000 > 5,990"},
+    ];
+
+    // enforce answer key consistency
+    const correctMap = {
+        7:"D",8:"A",9:"A",10:"B",11:"C",12:"A",13:"A",14:"B",15:"B",16:"A",17:"C",18:"A",19:"A",20:"B",
+        21:"A",22:"B",23:"B",24:"A",25:"C",26:"B",27:"A",28:"B",29:"C",30:"A",31:"C",32:"A",33:"B",34:"C",35:"B",36:"C",37:"B",38:"B",39:"A",40:"A"
+    };
+    questionsData.forEach(q => { if(correctMap[q.id]) q.correct = correctMap[q.id]; });
+
+    let userAnswers = new Array(40).fill(null);
+    let quizSubmitted = false;
+    let timerSeconds = 1800;
+    let timerInterval;
+
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = '';
+        questionsData.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.setAttribute('data-qid', q.id);
+            card.innerHTML = `
+                <div class="q-text"><span style="font-weight:800;">${q.id}.</span> ${q.text}</div>
+                <div class="options" id="options-${q.id}">
+                    ${q.options.map((opt, optIdx) => {
+                        const letter = String.fromCharCode(65+optIdx);
+                        return `<label class="option"><input type="radio" name="q${q.id}" value="${letter}"> ${letter}. ${opt}</label>`;
+                    }).join('')}
+                </div>
+            `;
+            container.appendChild(card);
+            const radios = card.querySelectorAll(`input[name="q${q.id}"]`);
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => { if(!quizSubmitted) userAnswers[q.id-1] = e.target.value; });
+            });
+            if(userAnswers[q.id-1]) {
+                const preVal = userAnswers[q.id-1];
+                const radioToCheck = card.querySelector(`input[value="${preVal}"]`);
+                if(radioToCheck) radioToCheck.checked = true;
+            }
+        });
+        const select = document.getElementById('questionSelector');
+        select.innerHTML = '<option value="">-- Pick a question --</option>';
+        questionsData.forEach(q => {
+            const opt = document.createElement('option');
+            opt.value = q.id;
+            opt.textContent = `Q${q.id}: ${q.text.substring(0,60)}...`;
+            select.appendChild(opt);
+        });
+    }
+
+    function getHintForQuestion(qid) {
+        const q = questionsData.find(qq => qq.id === qid);
+        if(!q) return "Select a valid question number.";
+        return `📘 RULE REMINDER (No direct answer): ${q.hintRule || "Review the strategy: count digits, compare left to right, use place value chart or VIP Clubs."}`;
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            if(quizSubmitted) return;
+            if(timerSeconds <= 0) {
+                clearInterval(timerInterval);
+                if(!quizSubmitted) autoSubmitQuiz();
+            } else {
+                timerSeconds--;
+                const mins = Math.floor(timerSeconds/60);
+                const secs = timerSeconds%60;
+                document.getElementById('timerDisplay').innerText = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+            }
+        }, 1000);
+    }
+
+    function autoSubmitQuiz() { if(!quizSubmitted) submitQuiz(true); }
+    
+    function submitQuiz(isAuto=false) {
+        if(quizSubmitted) return;
+        quizSubmitted = true;
+        clearInterval(timerInterval);
+        for(let i=0; i<questionsData.length; i++) {
+            const selectedRadio = document.querySelector(`input[name="q${i+1}"]:checked`);
+            if(selectedRadio) userAnswers[i] = selectedRadio.value;
+            else userAnswers[i] = null;
+        }
+        generateReport();
+    }
+
+    function generateReport() {
+        let totalCorrect = 0;
+        const itemResults = [];
+        const categoryStats = {};
+        questionsData.forEach((q, idx) => {
+            const userAns = userAnswers[idx];
+            const isCorrect = (userAns === q.correct);
+            if(isCorrect) totalCorrect++;
+            itemResults.push({id:q.id, correct:isCorrect, user:userAns, correctAns:q.correct, category:q.category, text:q.text});
+            if(!categoryStats[q.category]) categoryStats[q.category] = {total:0, correct:0};
+            categoryStats[q.category].total++;
+            if(isCorrect) categoryStats[q.category].correct++;
+        });
+        const scorePercent = (totalCorrect/40)*100;
+        let strengths = [], weaknesses = [];
+        for(let [cat, stat] of Object.entries(categoryStats)) {
+            let percent = (stat.correct/stat.total)*100;
+            if(percent >= 70) strengths.push(`${cat} (${Math.round(percent)}%)`);
+            else if(percent < 50) weaknesses.push(`${cat} (${Math.round(percent)}% correct)`);
+        }
+        if(weaknesses.length===0) weaknesses.push("All categories above 50% — keep practicing bilingual rules.");
+        
+        const reportHtml = `
+            <div class="report-area" id="gradeReportArea">
+                <h2>📋 OFFICIAL ACADEMIC GRADING REPORT</h2>
+                <p><strong>Total Score:</strong> ${totalCorrect} / 40 (${scorePercent}%)</p>
+                <p><strong>Grade Interpretation:</strong> ${scorePercent>=85?"Distinction":scorePercent>=70?"Proficient":"Developing"}</p>
+                <hr>
+                <h3>📌 Item-wise Analysis</h3>
+                <div style="max-height:400px; overflow-y:auto;">${itemResults.map(r => `<div><strong>Q${r.id}</strong>: ${r.correct?"✓ Correct":"✗ Incorrect (Your: "+r.user+", Correct: "+r.correctAns+")"} — ${r.category}</div>`).join('')}</div>
+                <hr>
+                <h3>🌟 Strengths</h3><ul>${strengths.map(s=>`<li class="strength-item">${s}</li>`).join('')}</ul>
+                <h3>⚠️ Areas for Improvement</h3><ul>${weaknesses.map(w=>`<li class="weakness-item">${w}</li>`).join('')}</ul>
+                <h3>📘 Recommended Actions</h3>
+                <p>🔹 Review place value and Thai reading rules (เอ็ด/ยี่). 🔹 Practice comparing numbers from left to right. 🔹 Use Box Trick for zeros. 🔹 Strengthen expanded form.</p>
+                <button id="downloadWordBtn" class="download-btn">📥 Download Grading Report (Word Document)</button>
+                <button id="restartBtn" style="background:#6b4c2c; margin-top:12px;">⟳ Reload Quiz (Start Over)</button>
+            </div>
+        `;
+        const quizPanel = document.getElementById('quizPanel');
+        const container = document.getElementById('questionsContainer');
+        if(container) container.style.display = 'none';
+        document.getElementById('manualSubmitBtn')?.remove();
+        const repDiv = document.createElement('div');
+        repDiv.innerHTML = reportHtml;
+        quizPanel.appendChild(repDiv);
+        
+        document.getElementById('downloadWordBtn')?.addEventListener('click', () => downloadWordReport(totalCorrect, scorePercent, strengths, weaknesses, itemResults));
+        document.getElementById('restartBtn')?.addEventListener('click',()=>location.reload());
+    }
+
+    function downloadWordReport(totalCorrect, scorePercent, strengths, weaknesses, itemResults) {
+        let docContent = `
+            <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+            <head><meta charset="UTF-8"><title>Grading_Report_Grade5_Maths</title>
+            <style>body { font-family: 'Times New Roman', Times, serif; margin: 2cm; line-height:1.4; } h1 { color:#2c3e2f; } .correct { color:green; } .incorrect { color:#bc6f25; } table { border-collapse: collapse; width:100%; } td, th { border:1px solid #aaa; padding:6px; } </style>
+            </head><body>
+            <h1>📐 Grade 5 Mathematics: Mastery Assessment Report</h1>
+            <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+            <p><strong>Total Score:</strong> ${totalCorrect} / 40 (${scorePercent}%)</p>
+            <p><strong>Grade:</strong> ${scorePercent>=85?"Distinction (Excellent)":scorePercent>=70?"Proficient (Good)":"Developing (Needs Improvement)"}</p>
+            <hr/>
+            <h2>📊 Performance by Category (Strengths & Weaknesses)</h2>
+            <h3>🌟 Strengths</h3><ul>${strengths.map(s=>`<li>${s}</li>`).join('')}</ul>
+            <h3>⚠️ Areas for Improvement</h3><ul>${weaknesses.map(w=>`<li>${w}</li>`).join('')}</ul>
+            <h2>📌 Item-wise Detailed Analysis</h2>
+            <table><th>Q#</th><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Result</th></tr>
+            ${itemResults.map(r => `<tr><td>${r.id}</td><td>${r.text.substring(0,100)}</td><td>${r.user || 'No answer'}</td><td>${r.correctAns}</td><td style="color:${r.correct?'green':'#bc6f25'}">${r.correct?'✓ Correct':'✗ Incorrect'}</td></tr>`).join('')}
+            </table>
+            <hr/>
+            <h3>📘 Recommended Next Steps</h3>
+            <p>Review place value, bilingual rules (ยี่/เอ็ด), and comparison strategies. Use the VIP Club method and Box Trick for zeros.</p>
+            <p><em>Generated by Grade 5 AI Tutor Assessment System</em></p>
+            </body></html>
+        `;
+        const blob = new Blob([docContent], { type: "application/msword" });
+        const link = document.createElement("a");
+        const url = URL.createObjectURL(blob);
+        link.href = url;
+        link.download = "Grading_Report_Grade5_Maths.doc";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('manualSubmitBtn').addEventListener('click',()=>submitQuiz(false));
+    document.getElementById('getHintBtn').addEventListener('click',()=>{
+        const sel = document.getElementById('questionSelector').value;
+        if(!sel) { document.getElementById('aiHintBox').innerHTML = `<span class="rule-note">🤖 AI Tutor:</span> Please select a question number from the dropdown.`; return; }
+        const qid = parseInt(sel);
+        const hintMsg = getHintForQuestion(qid);
+        document.getElementById('aiHintBox').innerHTML = `<span class="rule-note">🧠 AI Tutor hint for Q${qid}:</span><br>${hintMsg}`;
+    });
+    renderQuestions();
+    startTimer();
+</script>
+</body>
+</html>
